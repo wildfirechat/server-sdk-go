@@ -466,12 +466,24 @@ go run main.go http://192.168.1.80:18080 123456 http://192.168.1.80 false false
 5. **商业版功能**：部分功能（设备管理、在线用户统计、会议高级功能、频道、聊天室、敏感词）需要商业版服务器支持
 6. **Mesh功能**：多域互联功能需要专业版服务器支持
 
+## 参考文档
+
+- [Admin API 文档](https://docs.wildfirechat.cn/server/admin_api/) - 服务端管理接口，包括用户、群组、消息、频道等管理功能
+- [Robot API 文档](https://docs.wildfirechat.cn/server/robot_api/) - 机器人服务接口，用于开发机器人应用
+- [Channel API 文档](https://docs.wildfirechat.cn/server/channel_api/) - 频道服务接口，用于开发公众号/频道应用
+- [IM 开发文档](https://docs.wildfirechat.cn/) - 野火IM完整开发文档
+
+## 其他语言 SDK
+
+野火IM 官方提供多语言 SDK 实现：
+
+| 语言 | GitHub                                                           | Gitee(码云) |
+|------|------------------------------------------------------------------|-------------|
+| Java SDK | [GitHub](https://github.com/wildfirechat/server/tree/master/sdk) | [Gitee](https://gitee.com/wfchat/im-server/tree/wildfirechat/sdk) |
+| Go SDK | [GitHub](https://github.com/wildfirechat/server-sdk-go)          | [Gitee](https://gitee.com/wfchat/server-sdk-go) |
+| Node.js SDK | [GitHub](https://github.com/wildfirechat/server-sdk.js)          | [Gitee](https://gitee.com/wfchat/server-sdk.js) |
+| Python SDK | [GitHub](https://github.com/wildfirechat/server-sdk-python)          | [Gitee](https://gitee.com/wfchat/server-sdk-python) |
+
 ## 许可证
 
-本项目遵循野火IM的开源许可证。
-
-## 相关链接
-
-- [野火IM官网](https://www.wildfirechat.cn)
-- [野火IM文档](https://docs.wildfirechat.cn)
-- [野火IM GitHub](https://github.com/wildfirechat)
+MIT
