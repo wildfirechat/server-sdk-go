@@ -48,12 +48,13 @@ func (c *ChannelServiceApi) Subscribe(userId string) (*utilities.IMResult, error
 }
 
 // Unsubscribe 取消订阅频道
+// 与Java SDK一致，使用 Channel_Subscribe 路径并通过 subscribe=0 表示取消订阅
 func (c *ChannelServiceApi) Unsubscribe(userId string) (*utilities.IMResult, error) {
 	input := map[string]interface{}{
 		"target":    userId,
 		"subscribe": 0, // 0=取消订阅
 	}
-	return c.utils.HttpJsonPost(common.Channel_Unsubscribe, input)
+	return c.utils.HttpJsonPost(common.Channel_Subscribe, input)
 }
 
 // GetSubscriberList 获取订阅者列表

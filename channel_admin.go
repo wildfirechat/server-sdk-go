@@ -68,3 +68,42 @@ func (c *ChannelAdmin) DestroyChannel(channelId string) (*utilities.IMResult, er
 	}
 	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Destroy_Channel, input)
 }
+
+// GetChannelInfoList 获取频道信息列表
+func (c *ChannelAdmin) GetChannelInfoList(count, offset int) (*utilities.IMResult, error) {
+	input := pojos.InputCountOffset{
+		Count:  count,
+		Offset: offset,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.List_Channel_Info, input)
+}
+
+// BatchSubscribeChannel 批量订阅频道
+func (c *ChannelAdmin) BatchSubscribeChannel(channelId string, userIds []string) (*utilities.IMResult, error) {
+	input := pojos.InputSubscribeChannelBatch{
+		ChannelId: channelId,
+		UserIds:   userIds,
+		Subscribe: 1,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Batch_Subscribe_Channel, input)
+}
+
+// BatchUnsubscribeChannel 批量取消订阅频道
+func (c *ChannelAdmin) BatchUnsubscribeChannel(channelId string, userIds []string) (*utilities.IMResult, error) {
+	input := pojos.InputSubscribeChannelBatch{
+		ChannelId: channelId,
+		UserIds:   userIds,
+		Subscribe: 0,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Batch_Subscribe_Channel, input)
+}
+
+// GetChannelSubscribers 获取频道订阅用户ID列表
+func (c *ChannelAdmin) GetChannelSubscribers(channelId string, count, offset int) (*utilities.IMResult, error) {
+	input := pojos.InputStringCountOffset{
+		Target: channelId,
+		Count:  count,
+		Offset: offset,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.List_Channel_Subscriber, input)
+}

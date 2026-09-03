@@ -1,9 +1,9 @@
 package wfc
 
 import (
-	"github.com/wildfirechat/server-sdk-go/utilities"
 	"github.com/wildfirechat/server-sdk-go/common"
 	"github.com/wildfirechat/server-sdk-go/pojos"
+	"github.com/wildfirechat/server-sdk-go/utilities"
 )
 
 // MessageAdmin 消息管理类
@@ -15,21 +15,21 @@ func NewMessageAdmin() *MessageAdmin {
 }
 
 // SendMessage 发送消息
-func (m *MessageAdmin) SendMessage(sender string, conversation pojos.Conversation, 
+func (m *MessageAdmin) SendMessage(sender string, conversation pojos.Conversation,
 	payload pojos.MessagePayload) (*utilities.IMResult, error) {
 	return m.SendMessageWithOptions(sender, conversation, payload, nil, false)
 }
 
 // SendMessageWithToUsers 发送消息（指定接收用户）
-func (m *MessageAdmin) SendMessageWithToUsers(sender string, conversation pojos.Conversation, 
+func (m *MessageAdmin) SendMessageWithToUsers(sender string, conversation pojos.Conversation,
 	payload pojos.MessagePayload, toUsers []string) (*utilities.IMResult, error) {
 	return m.SendMessageWithOptions(sender, conversation, payload, toUsers, false)
 }
 
 // SendMessageWithOptions 发送消息（完整参数）
-func (m *MessageAdmin) SendMessageWithOptions(sender string, conversation pojos.Conversation, 
+func (m *MessageAdmin) SendMessageWithOptions(sender string, conversation pojos.Conversation,
 	payload pojos.MessagePayload, toUsers []string, isUserMessage bool) (*utilities.IMResult, error) {
-	
+
 	messageData := pojos.SendMessageData{
 		Sender:      sender,
 		Conv:        conversation,
@@ -37,7 +37,7 @@ func (m *MessageAdmin) SendMessageWithOptions(sender string, conversation pojos.
 		ToUsers:     toUsers,
 		UserMessage: isUserMessage,
 	}
-	
+
 	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Msg_Send, messageData)
 }
 
@@ -59,9 +59,9 @@ func (m *MessageAdmin) DeleteMessage(messageUid int64) (*utilities.IMResult, err
 }
 
 // ClearUserMessages 清除用户消息
-func (m *MessageAdmin) ClearUserMessages(userId string, conversation pojos.Conversation, 
+func (m *MessageAdmin) ClearUserMessages(userId string, conversation pojos.Conversation,
 	fromTime, toTime int64) (*utilities.IMResult, error) {
-	
+
 	clearUserMessages := pojos.InputClearUserMessages{
 		UserId:       userId,
 		Conversation: conversation,
@@ -72,14 +72,14 @@ func (m *MessageAdmin) ClearUserMessages(userId string, conversation pojos.Conve
 }
 
 // UpdateMessageContent 更新消息内容
-func (m *MessageAdmin) UpdateMessageContent(operator string, messageUid int64, 
+func (m *MessageAdmin) UpdateMessageContent(operator string, messageUid int64,
 	payload pojos.MessagePayload, distribute bool) (*utilities.IMResult, error) {
-	
+
 	distributeInt := 0
 	if distribute {
 		distributeInt = 1
 	}
-	
+
 	updateMessageContentData := pojos.UpdateMessageContentData{
 		Operator:        operator,
 		MessageUid:      messageUid,
@@ -117,9 +117,9 @@ func (m *MessageAdmin) RecallBroadCastMessage(operator string, messageUid int64)
 }
 
 // RecallMultiCastMessage 撤回群发消息
-func (m *MessageAdmin) RecallMultiCastMessage(operator string, messageUid int64, 
+func (m *MessageAdmin) RecallMultiCastMessage(operator string, messageUid int64,
 	receivers []string) (*utilities.IMResult, error) {
-	
+
 	messageData := pojos.RecallMultiCastMessageData{
 		Operator:   operator,
 		MessageUid: messageUid,
@@ -138,9 +138,9 @@ func (m *MessageAdmin) DeleteBroadCastMessage(operator string, messageUid int64)
 }
 
 // DeleteMultiCastMessage 删除群发消息
-func (m *MessageAdmin) DeleteMultiCastMessage(operator string, messageUid int64, 
+func (m *MessageAdmin) DeleteMultiCastMessage(operator string, messageUid int64,
 	receivers []string) (*utilities.IMResult, error) {
-	
+
 	messageData := pojos.RecallMultiCastMessageData{
 		Operator:   operator,
 		MessageUid: messageUid,
@@ -150,9 +150,9 @@ func (m *MessageAdmin) DeleteMultiCastMessage(operator string, messageUid int64,
 }
 
 // BroadcastMessage 广播消息
-func (m *MessageAdmin) BroadcastMessage(sender string, line int, 
+func (m *MessageAdmin) BroadcastMessage(sender string, line int,
 	payload pojos.MessagePayload) (*utilities.IMResult, error) {
-	
+
 	messageData := pojos.BroadMessageData{
 		Sender:  sender,
 		Line:    line,
@@ -162,9 +162,9 @@ func (m *MessageAdmin) BroadcastMessage(sender string, line int,
 }
 
 // MulticastMessage 群发消息
-func (m *MessageAdmin) MulticastMessage(sender string, receivers []string, line int, 
+func (m *MessageAdmin) MulticastMessage(sender string, receivers []string, line int,
 	payload pojos.MessagePayload) (*utilities.IMResult, error) {
-	
+
 	messageData := pojos.MulticastMessageData{
 		Sender:  sender,
 		Targets: receivers,
@@ -175,9 +175,9 @@ func (m *MessageAdmin) MulticastMessage(sender string, receivers []string, line 
 }
 
 // GetConversationReadTimestamp 获取会话已读时间戳
-func (m *MessageAdmin) GetConversationReadTimestamp(userId string, 
+func (m *MessageAdmin) GetConversationReadTimestamp(userId string,
 	conversation pojos.Conversation) (*utilities.IMResult, error) {
-	
+
 	input := pojos.InputGetConvReadTime{
 		UserId:   userId,
 		ConvType: conversation.Type,
@@ -193,4 +193,14 @@ func (m *MessageAdmin) GetMessageDelivery(userId string) (*utilities.IMResult, e
 		UserId: userId,
 	}
 	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Msg_Delivery, input)
+}
+
+// ImportMessages 导入历史消息
+// 只用在服务为正式使用之前，从别的IM服务进行导入历史消息。当导入时，只能部署一个节点，可以多线程导入。
+// 当导入结束后，检查有没有异常日志，如果有异常日志需要解决后重新导入。下面所有参数必须有效才行，如果是群组消息，还需要先创建群组。
+func (m *MessageAdmin) ImportMessages(messages []pojos.ImportMessage) (*utilities.IMResult, error) {
+	messageData := pojos.ImportMessagesData{
+		Messages: messages,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Msg_Import, messageData)
 }

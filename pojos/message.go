@@ -2,19 +2,19 @@ package pojos
 
 // MessagePayload 消息内容载荷
 type MessagePayload struct {
-	Type             int               `json:"type"`
-	SearchableContent string           `json:"searchableContent,omitempty"`
-	PushContent      string            `json:"pushContent,omitempty"`
-	PushData         string            `json:"pushData,omitempty"`
-	Content          string            `json:"content,omitempty"`
-	Base64edData     string            `json:"base64edData,omitempty"`
-	MediaType        int               `json:"mediaType,omitempty"`
-	RemoteMediaUrl   string            `json:"remoteMediaUrl,omitempty"`
-	PersistFlag      int               `json:"persistFlag,omitempty"`
-	ExpireDuration   int               `json:"expireDuration,omitempty"`
-	MentionedType    int               `json:"mentionedType,omitempty"`
-	MentionedTarget  []string          `json:"mentionedTarget,omitempty"`
-	Extra            string            `json:"extra,omitempty"`
+	Type              int      `json:"type"`
+	SearchableContent string   `json:"searchableContent,omitempty"`
+	PushContent       string   `json:"pushContent,omitempty"`
+	PushData          string   `json:"pushData,omitempty"`
+	Content           string   `json:"content,omitempty"`
+	Base64edData      string   `json:"base64edData,omitempty"`
+	MediaType         int      `json:"mediaType,omitempty"`
+	RemoteMediaUrl    string   `json:"remoteMediaUrl,omitempty"`
+	PersistFlag       int      `json:"persistFlag,omitempty"`
+	ExpireDuration    int      `json:"expireDuration,omitempty"`
+	MentionedType     int      `json:"mentionedType,omitempty"`
+	MentionedTarget   []string `json:"mentionedTarget,omitempty"`
+	Extra             string   `json:"extra,omitempty"`
 }
 
 // Conversation 会话信息
@@ -26,11 +26,11 @@ type Conversation struct {
 
 // SendMessageData 发送消息请求数据
 type SendMessageData struct {
-	Sender      string          `json:"sender"`
-	Conv        Conversation    `json:"conv"`
-	Payload     MessagePayload  `json:"payload"`
-	ToUsers     []string        `json:"toUsers,omitempty"`
-	UserMessage bool            `json:"userMessage,omitempty"`
+	Sender      string         `json:"sender"`
+	Conv        Conversation   `json:"conv"`
+	Payload     MessagePayload `json:"payload"`
+	ToUsers     []string       `json:"toUsers,omitempty"`
+	UserMessage bool           `json:"userMessage,omitempty"`
 }
 
 // SendMessageResult 发送消息结果
@@ -101,11 +101,11 @@ type InputMessageUid struct {
 
 // OutputMessageData 消息数据
 type OutputMessageData struct {
-	MessageId   int64          `json:"messageId"`
-	Sender      string         `json:"sender"`
-	Conv        Conversation   `json:"conversation"`
-	Payload     MessagePayload `json:"payload"`
-	Timestamp   int64          `json:"timestamp"`
+	MessageId int64          `json:"messageId"`
+	Sender    string         `json:"sender"`
+	Conv      Conversation   `json:"conversation"`
+	Payload   MessagePayload `json:"payload"`
+	Timestamp int64          `json:"timestamp"`
 }
 
 // InputClearUserMessages 清除用户消息请求
@@ -139,4 +139,18 @@ type OutputTimestamp struct {
 type RepublishChannelMessageData struct {
 	MessageId int64    `json:"messageId"`
 	Targets   []string `json:"targets"`
+}
+
+// ImportMessage 导入的单条消息
+type ImportMessage struct {
+	Sender       string         `json:"sender"`
+	Conversation Conversation   `json:"conversation"`
+	Payload      MessagePayload `json:"payload"`
+	Receivers    []string       `json:"receivers,omitempty"`
+	Timestamp    int64          `json:"timestamp"`
+}
+
+// ImportMessagesData 导入消息请求数据
+type ImportMessagesData struct {
+	Messages []ImportMessage `json:"messages"`
 }

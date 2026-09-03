@@ -229,3 +229,31 @@ func (u *UserAdmin) GetUserSession(userId string) (*utilities.IMResult, error) {
 	}
 	return utilities.GetAdminHttpUtils().HttpJsonPost(common.User_Session_List, input)
 }
+
+// GetAllRobots 获取所有机器人列表（分页）
+func (u *UserAdmin) GetAllRobots(count, offset int) (*utilities.IMResult, error) {
+	input := pojos.InputGetUserList{
+		Count:  count,
+		Offset: offset,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.User_Get_All_Robots, input)
+}
+
+// GetUsersByMobile 根据手机号获取用户信息列表
+// 手机号不要求唯一，如果业务系统不限制电话号码唯一，可能一个号码有多个用户，此方法返回所有匹配的用户
+func (u *UserAdmin) GetUsersByMobile(mobile string, includeDeleted bool) (*utilities.IMResult, error) {
+	getUserInfo := pojos.InputGetUserInfo{
+		Mobile:         mobile,
+		IncludeDeleted: includeDeleted,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.User_Get_By_Mobile, getUserInfo)
+}
+
+// GetUserUnreadCount 获取用户未读数
+// 只有专业版IM服务支持，未读数不是很准确，只能表示一个大概
+func (u *UserAdmin) GetUserUnreadCount(userId string) (*utilities.IMResult, error) {
+	input := pojos.InputUserId{
+		UserId: userId,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.User_Unread_count, input)
+}
