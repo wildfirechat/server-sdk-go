@@ -122,6 +122,30 @@ func (r *RobotService) UpdateMessageWithDistribute(messageUid int64, payload poj
 	return r.httpUtils.HttpJsonPost(common.Robot_Message_Update, updateMessageContentData)
 }
 
+// GetMessage 获取单条消息，只能是机器人参与会话中的消息
+func (r *RobotService) GetMessage(messageUid int64) (*utilities.IMResult, error) {
+	input := pojos.InputMessageUid{
+		MessageUid: messageUid,
+	}
+	return r.httpUtils.HttpJsonPost(common.Robot_Get_Message, input)
+}
+
+// GetMessages 按用户和会话分页获取消息（仅专业版支持）
+// userId 只能是当前机器人ID或者机器人owner的用户ID。
+func (r *RobotService) GetMessages(userId string, conversation pojos.Conversation, contentTypes []int,
+	beforeUid int64, count int, newMsg bool) (*utilities.IMResult, error) {
+
+	input := pojos.InputGetMessages{
+		UserId:       userId,
+		Conversation: conversation,
+		ContentTypes: contentTypes,
+		BeforeUid:    beforeUid,
+		Count:        count,
+		NewMsg:       newMsg,
+	}
+	return r.httpUtils.HttpJsonPost(common.Robot_Get_Messages, input)
+}
+
 // GetUserInfoByEmail 根据邮箱获取用户信息列表
 func (r *RobotService) GetUserInfoByEmail(email string) (*utilities.IMResult, error) {
 	return r.httpUtils.HttpJsonPost(common.Robot_User_Get_Email_Info, email)

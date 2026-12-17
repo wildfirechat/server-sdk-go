@@ -99,6 +99,16 @@ type InputMessageUid struct {
 	MessageUid int64 `json:"messageUid"`
 }
 
+// InputGetMessages 按用户和会话分页获取消息请求
+type InputGetMessages struct {
+	UserId       string       `json:"userId"`
+	Conversation Conversation `json:"conversation"`
+	ContentTypes []int        `json:"contentTypes,omitempty"`
+	BeforeUid    int64        `json:"beforeUid"`
+	Count        int          `json:"count"`
+	NewMsg       bool         `json:"newMsg"`
+}
+
 // OutputMessageData 消息数据
 type OutputMessageData struct {
 	MessageId int64          `json:"messageId"`

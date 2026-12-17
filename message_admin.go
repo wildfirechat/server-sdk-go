@@ -107,6 +107,21 @@ func (m *MessageAdmin) GetMessage(messageUid int64) (*utilities.IMResult, error)
 	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Msg_GetOne, input)
 }
 
+// GetMessages 按用户和会话分页获取消息（仅专业版支持）
+func (m *MessageAdmin) GetMessages(userId string, conversation pojos.Conversation, contentTypes []int,
+	beforeUid int64, count int, newMsg bool) (*utilities.IMResult, error) {
+
+	input := pojos.InputGetMessages{
+		UserId:       userId,
+		Conversation: conversation,
+		ContentTypes: contentTypes,
+		BeforeUid:    beforeUid,
+		Count:        count,
+		NewMsg:       newMsg,
+	}
+	return utilities.GetAdminHttpUtils().HttpJsonPost(common.Msg_GetMessages, input)
+}
+
 // RecallBroadCastMessage 撤回广播消息
 func (m *MessageAdmin) RecallBroadCastMessage(operator string, messageUid int64) (*utilities.IMResult, error) {
 	messageData := pojos.RecallMessageData{
